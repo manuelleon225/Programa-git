@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tutorial completo sobre fundamentos de ciberseguridad">
+    <meta name="keywords" content="ciberseguridad, seguridad informática, contraseñas, 2FA">
+    <meta name="author" content="Tu Nombre">
+    <title>Tutorial: Fundamentos de Ciberseguridad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Barra de progreso -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Botón volver arriba -->
+    <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">
+        ↑
+    </button>
+
+    <header>
+        <div class="header-content">
+            <span class="shield-icon">🔒</span>
+            <h1>Fundamentos de Ciberseguridad</h1>
+            <p>Aprende los conceptos básicos para proteger tu información digital</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Tabla de contenidos -->
+        <nav class="toc" aria-label="Tabla de contenidos">
+            <h2>📚 Contenido del Tutorial</h2>
+            <ol>
+                <li><a href="#que-es">¿Qué es la ciberseguridad?</a></li>
+                <li><a href="#amenazas">Tipos de amenazas comunes</a></li>
+                <li><a href="#contrasenas">Cómo crear contraseñas seguras</a></li>
+                <li><a href="#2fa">Autenticación en dos pasos (2FA)</a></li>
+                <li><a href="#buenas-practicas">Buenas prácticas para navegar seguro</a></li>
+            </ol>
+        </nav>
+
+        <!-- Sección 1: ¿Qué es la ciberseguridad? -->
+        <section id="que-es">
+            <h2><span class="icon">🛡️</span> ¿Qué es la ciberseguridad?</h2>
+            <img src="/images/Concepto de ciberseguridad3.jpg" alt="Concepto de ciberseguridad" loading="lazy">
+            <p>
+                La ciberseguridad es el conjunto de prácticas, tecnologías y procesos diseñados para proteger 
+                dispositivos, redes, programas y datos contra accesos no autorizados, ataques maliciosos o daños. 
+                En la era digital actual, la ciberseguridad se ha convertido en una necesidad fundamental tanto 
+                para individuos como para organizaciones.
+            </p>
+            <div class="info-box">
+                <strong>💡 Dato importante:</strong> El 95% de las brechas de seguridad son causadas por errores humanos.
+            </div>
+        </section>
+
+        <!-- Sección 2: Tipos de amenazas -->
+        <section id="amenazas">
+            <h2><span class="icon">⚠️</span> Tipos de amenazas comunes</h2>
+            <img src="/images/Amenazas informáticas2.png" alt="Amenazas informáticas" loading="lazy">
+            <p>
+                Las amenazas cibernéticas evolucionan constantemente. Es fundamental conocer las más frecuentes 
+                para poder protegerse adecuadamente:
+            </p>
+            
+            <div class="threat-grid">
+                <div class="threat-card">
+                    <h3>🦠 Malware</h3>
+                    <p>Software malicioso diseñado para dañar o infiltrarse en sistemas sin autorización.</p>
+                </div>
+                <div class="threat-card">
+                    <h3>🎣 Phishing</h3>
+                    <p>Técnica de engaño para robar información personal haciéndose pasar por entidades confiables.</p>
+                </div>
+                <div class="threat-card">
+                    <h3>🔐 Ransomware</h3>
+                    <p>Secuestra tus archivos y exige un rescate para liberarlos.</p>
+                </div>
+                <div class="threat-card">
+                    <h3>🕵️ Spyware</h3>
+                    <p>Software espía que recopila información sin tu consentimiento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Contraseñas seguras -->
+        <section id="contrasenas">
+            <h2><span class="icon">🔑</span> Cómo crear contraseñas seguras</h2>
+            <img src="/images/contraseñas seguras3.jpg" alt="Contraseñas seguras" loading="lazy">
+            <p>
+                Una contraseña segura es tu primera línea de defensa. Debe ser única, compleja y difícil de adivinar.
+            </p>
+            
+            <div class="password-tips">
+                <h3>Características de una contraseña fuerte:</h3>
+                <ul>
+                    <li>✅ Mínimo 12-16 caracteres</li>
+                    <li>✅ Combina mayúsculas y minúsculas</li>
+                    <li>✅ Incluye números y símbolos especiales</li>
+                    <li>✅ Evita información personal (nombres, fechas)</li>
+                    <li>✅ No uses la misma contraseña en múltiples sitios</li>
+                    <li>✅ Considera usar un gestor de contraseñas</li>
+                </ul>
+            </div>
+
+            <!-- Generador de contraseñas mejorado -->
+            <div class="password-generator">
+                <h3>🎲 Generador de Contraseñas</h3>
+                
+                <div class="password-controls">
+                    <div class="control-group">
+                        <label for="length">Longitud: <span id="lengthValue">16</span></label>
+                        <input type="range" id="length" min="8" max="32" value="16">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="uppercase" checked>
+                            Mayúsculas (A-Z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="lowercase" checked>
+                            Minúsculas (a-z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="numbers" checked>
+                            Números (0-9)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="symbols" checked>
+                            Símbolos (!@#$%)
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="generarContrasena()">
+                    🔄 Generar Contraseña
+                </button>
+                
+                <div id="resultado" class="password-result"></div>
+                
+                <div id="strength-meter" class="strength-meter"></div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Autenticación 2FA -->
+        <section id="2fa">
+            <h2><span class="icon">📱</span> Autenticación en dos pasos (2FA)</h2>
+            <img src="/images/Autenticación en dos pasos (2FA).webp" alt="Autenticación 2FA" loading="lazy">
+            <p>
+                La autenticación de dos factores (2FA) añade una capa adicional de seguridad a tus cuentas. 
+                Incluso si alguien obtiene tu contraseña, necesitará un segundo factor (código temporal, 
+                huella digital, etc.) para acceder.
+            </p>
+            
+            <div class="info-box success">
+                <strong>✨ Beneficio:</strong> El 2FA bloquea el 99.9% de los intentos de acceso no autorizados.
+            </div>
+
+            <div class="steps">
+                <h3>Tipos de 2FA más comunes:</h3>
+                <div class="step-item">
+                    <span class="step-number">1</span>
+                    <div>
+                        <h4>SMS o llamada telefónica</h4>
+                        <p>Recibes un código temporal en tu teléfono</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">2</span>
+                    <div>
+                        <h4>Aplicaciones de autenticación</h4>
+                        <p>Google Authenticator, Microsoft Authenticator, Authy</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">3</span>
+                    <div>
+                        <h4>Llaves de seguridad físicas</h4>
+                        <p>Dispositivos USB como YubiKey</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">4</span>
+                    <div>
+                        <h4>Biometría</h4>
+                        <p>Huella digital, reconocimiento facial</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Buenas prácticas -->
+        <section id="buenas-practicas">
+            <h2><span class="icon">✅</span> Buenas prácticas para navegar seguro</h2>
+            <img src="/images/navegacion segura2.png" alt="Navegación segura" loading="lazy">
+            <p>
+                La prevención es la mejor defensa. Sigue estas recomendaciones para mantener tu seguridad en línea:
+            </p>
+
+            <div class="practices-grid">
+                <div class="practice-card">
+                    <span class="practice-icon">🔄</span>
+                    <h3>Mantén todo actualizado</h3>
+                    <p>Actualiza regularmente tu sistema operativo, navegadores y aplicaciones.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <span class="practice-icon">🔒</span>
+                    <h3>Verifica HTTPS</h3>
+                    <p>Asegúrate de que los sitios web usen conexiones seguras (candado en la barra).</p>
+                </div>
+                
+                <div class="practice-card">
+                    <span class="practice-icon">📧</span>
+                    <h3>Cuidado con emails</h3>
+                    <p>No abras archivos adjuntos ni enlaces de remitentes desconocidos.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <span class="practice-icon">📱</span>
+                    <h3>Redes WiFi públicas</h3>
+                    <p>Evita acceder a información sensible en redes WiFi públicas o usa VPN.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <span class="practice-icon">💾</span>
+                    <h3>Haz copias de seguridad</h3>
+                    <p>Respalda regularmente tus datos importantes en múltiples ubicaciones.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <span class="practice-icon">🛡️</span>
+                    <h3>Usa antivirus</h3>
+                    <p>Instala y mantén actualizado un buen software antivirus.</p>
+                </div>
+            </div>
+
+            <div class="info-box warning">
+                <strong>⚡ Recuerda:</strong> La seguridad es un proceso continuo, no un destino.
+            </div>
+        </section>
+
+        <!-- Sección de Quiz interactivo -->
+        <section id="quiz">
+            <h2><span class="icon">🎯</span> ¡Pon a prueba tus conocimientos!</h2>
+            <div id="quiz-container">
+                <p>¿Has aprendido los conceptos básicos? Responde estas preguntas:</p>
+                <button class="btn-primary" onclick="iniciarQuiz()">Iniciar Quiz</button>
+                <div id="quiz-content"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tutorial de Ciberseguridad | Creado por Manuel León</p>
+        <p>Mantente seguro en línea 🔐</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
